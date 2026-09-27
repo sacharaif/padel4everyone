@@ -1,0 +1,82 @@
+// Padel4Everyone — shared site behaviour
+// Mobile navigation toggle. Everything else (FAQ/news accordions) is native
+// <details>/<summary>, so it works even if this file fails to load.
+
+document.addEventListener('DOMContentLoaded', function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.querySelector('.main-nav');
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var isOpen = nav.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close the menu after choosing a link (mobile)
+    nav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        nav.classList.remove('is-open');
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Contact form: no backend needed. Both buttons take whatever the visitor
+  // typed and hand it to their own email or WhatsApp app — nothing is sent
+  // from this page or stored anywhere. Set WHATSAPP_NUMBER below once you
+  // have a business WhatsApp number.
+  var WHATSAPP_NUMBER = ''; // e.g. '447123456789' — UK number, no + or spaces
+
+  var CONTACT_EMAIL = 'bookings@padel4everyone.co.uk';
+  var form = document.querySelector('#enquiry-form');
+
+  if (form) {
+    var note = form.querySelector('.form-note');
+    var showNote = function (text) {
+      if (!note) return;
+      note.textContent = text;
+      note.hidden = false;
+    };
+    var field = function (id) {
+      var el = form.querySelector('#' + id);
+      return el ? el.value.trim() : '';
+    };
+    var buildMessage = function () {
+      var lines = [];
+      var name = field('name'), company = field('company'), email = field('email'), phone = field('phone'), message = field('message');
+      if (name) lines.push('Name: ' + name);
+      if (company) lines.push('Company: ' + company);
+      if (email) lines.push('Email: ' + email);
+      if (phone) lines.push('Phone: ' + phone);
+      lines.push('');
+      lines.push(message);
+      return lines.join('\n');
+    };
+
+    // Email — the form's default (submit) action, so pressing Enter works too.
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var mailto = 'mailto:' + CONTACT_EMAIL
+        + '?subject=' + encodeURIComponent('Enquiry from padel4everyone.co.uk')
+        + '&body=' + encodeURIComponent(buildMessage());
+      window.location.href = mailto;
+    });
+
+    // WhatsApp — separate button, only active once a number is set above.
+    var waBtn = document.querySelector('#whatsapp-btn');
+    if (waBtn) {
+      waBtn.addEventListener('click', function () {
+        if (!field('name') || !field('message')) {
+          showNote('Add your name and a quick message first.');
+          return;
+        }
+        if (!WHATSAPP_NUMBER) {
+          showNote('WhatsApp isn\u2019t connected yet — hit "Email us" instead, or email ' + CONTACT_EMAIL + ' directly.');
+          return;
+        }
+        var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(buildMessage());
+        window.open(url, '_blank', 'noopener');
+      });
+    }
+  }
+});
