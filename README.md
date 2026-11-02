@@ -8,11 +8,11 @@ install, drop it straight into hosting.
 
 ```
 index.html      Home
-venues.html     Central Park (live) + East London (coming soon)
-coaching.html   Coaching & community (leagues, socials, group bookings)
+venues.html     Central Park — address, hours, courts, socials/events
+coaching.html   Coaching & community + Rio and Carl's direct numbers
 news.html       News (Playtomic partnership, Frankie Langham visit, launch)
 faqs.html       Full FAQ, same categories as the old site
-contact.html    Contact form + email/Instagram/address/hours
+contact.html    Contact form + Samantha's number, email, Instagram, hours
 privacy.html    Placeholder — see note below
 cookies.html    Placeholder — see note below
 css/styles.css  All styling, one file
@@ -20,11 +20,11 @@ js/main.js      Mobile nav toggle + contact form UX only
 assets/img/     Logo crops + favicons generated from your crest artwork
 ```
 
-Content was pulled from the live padel4everyone.co.uk (home, contact, FAQs,
-the Central Park venue page, the three news posts) plus the Playtomic and
-Playskan listings for court count, address and opening hours, so the facts
-should already match what's live. Worth a once-over before it goes public,
-especially pricing and hours, since those can move.
+Facts (hours, court layout, coaches, contacts) are per your latest
+instructions rather than the old WordPress site — those should be
+authoritative. Only one venue (Central Park) is live on the site now; the
+old East London "coming soon" card has been removed throughout, not just
+hidden, so there's nothing stale left referencing it.
 
 ## Previewing it
 
@@ -55,13 +55,17 @@ Same pattern as JR Sash Solutions:
   needs to match what you're really collecting (Playtomic, the contact
   form, any analytics you add) and ideally a proper review rather than
   invented boilerplate.
-- **East London venue.** It's flagged "coming soon" everywhere. Once you
-  have an address, court count and opening date, the venue card in
-  `venues.html` and the teaser on `index.html` are the two spots to update.
+- **A second venue, when there is one.** The site's structured for exactly
+  one venue right now. When you're ready to add another, tell me and I'll
+  bring back a proper venue-picker rather than just pasting a card back in.
 - **Pricing.** The old site kept pricing inside the Playtomic app rather
   than on the page, so I've done the same rather than quote a number that
   might drift. If you'd rather show indicative pricing on-site, say the
   word and I'll add it.
+- **Photography.** The site uses your own venue photos (in
+  `assets/img/photos/`). To swap one, replace the file keeping the same
+  filename, or change the `src` in the page. The news story about Frankie
+  Langham uses a generic player shot — swap in a real one if you have it.
 - **Logo file.** I generated the header/footer crop and favicons from the
   JPEG you sent. If you get a vector or transparent-background version of
   the crest later, drop it in as `assets/img/logo.jpg` and
