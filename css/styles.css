@@ -379,7 +379,7 @@ section{ padding:clamp(3.2rem,7vw,6.5rem) 0; position:relative; }
 }
 .photo-pair .location-photo{ margin:0; aspect-ratio:3/4; border-radius:16px; }
 .gallery{
-  display:grid; grid-template-columns:repeat(4,1fr); gap:1rem;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:1rem;
   margin-top:1.6rem;
 }
 .gallery .location-photo{ margin:0; aspect-ratio:3/4; border-radius:14px; }

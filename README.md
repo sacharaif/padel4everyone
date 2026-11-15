@@ -10,7 +10,7 @@ install, drop it straight into hosting.
 index.html      Home
 venues.html     Central Park — address, hours, courts, socials/events
 coaching.html   Coaching & community + Rio and Carl's direct numbers
-news.html       News (Playtomic partnership, Frankie Langham visit, launch)
+news.html       News (Playtomic partnership, launch)
 faqs.html       Full FAQ, same categories as the old site
 contact.html    Contact form + Samantha's number, email, Instagram, hours
 privacy.html    Placeholder — see note below
@@ -64,8 +64,7 @@ Same pattern as JR Sash Solutions:
   word and I'll add it.
 - **Photography.** The site uses your own venue photos (in
   `assets/img/photos/`). To swap one, replace the file keeping the same
-  filename, or change the `src` in the page. The news story about Frankie
-  Langham uses a generic player shot — swap in a real one if you have it.
+  filename, or change the `src` in the page.
 - **Logo file.** I generated the header/footer crop and favicons from the
   JPEG you sent. If you get a vector or transparent-background version of
   the crest later, drop it in as `assets/img/logo.jpg` and
