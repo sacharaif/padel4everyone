@@ -40,144 +40,187 @@
 
 <main id="main-content">
 
-  <!-- ============================= HERO ============================= -->
-  <section class="hero">
-    <img class="hero-photo" src="assets/img/photos/court-hero.jpg" alt="Padel courts at Padel 4 Everyone, Central Park, lit by evening sun">
-    <div class="hero-overlay" aria-hidden="true"></div>
-    <div class="container">
-      <div class="hero-copy">
-        <p class="kicker">Padel in the community</p>
-        <h1>Everyone gets a court here.</h1>
-        <p class="lede">First serve or fiftieth, Padel 4 Everyone is a padel club built for whoever turns up — kids, families, friends, school groups, work colleagues, complete beginners and the players chasing a league title. Same warm welcome, same standard of court, every time.</p>
+  <!-- ============================= VIDEO HERO ============================= -->
+  <section class="vhero" aria-labelledby="hero-title">
+    <video id="hero-video" class="vhero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/photos/video-poster.jpg" aria-label="A short film of Padel 4 Everyone: players on the courts, friends in the bar and lounge, and the covered courts at Central Park.">
+      <source src="assets/video/banner.mp4" type="video/mp4">
+    </video>
+    <div class="vhero-shade" aria-hidden="true"></div>
+    <div class="container vhero-inner">
+      <div class="vhero-copy">
+        <p class="kicker">Central Park, Harold Hill</p>
+        <h1 id="hero-title">Everyone gets a court here.</h1>
+        <p class="lede">Padel for kids, families, friends and colleagues. First serve or fiftieth, you're welcome.</p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="https://playtomic.com/clubs/padel4everyone-harold-hill-central-park" target="_blank" rel="noopener">Book a court</a>
-          <a class="btn btn-ghost-dark" href="venues.html">See our venue</a>
+          <a class="btn btn-ghost-dark" href="#welcome">Come and look around</a>
         </div>
-        <div class="hero-stats">
-          <div><strong>4</strong><span>doubles courts — 3 covered, 1 open-air</span></div>
-          <div><strong>8am–10pm</strong><span>open every day, Monday to Sunday</span></div>
-          <div><strong>All welcome</strong><span>kids, families, friends &amp; colleagues</span></div>
-        </div>
+      </div>
+      <div class="vhero-controls">
+        <button type="button" class="vctl" id="video-toggle" aria-pressed="false" aria-label="Pause video">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g class="ico-pause"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g><path class="ico-play" d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.8l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>
+          <span class="vctl-text">Pause</span>
+        </button>
+        <button type="button" class="vctl" id="video-sound" aria-pressed="false" aria-label="Turn sound on">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><g class="ico-waves"><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g></svg>
+          <span class="vctl-text">Sound off</span>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- ============================= STATEMENT ============================= -->
-  <section>
-    <div class="container statement">
-      <div>
-        <p class="kicker eyebrow-space">Who we are</p>
-        <h2>More than four walls and a net.</h2>
-      </div>
-      <div>
-        <p>Padel 4 Everyone is a community space where sport, wellness and connection share the same postcode. Alongside our courts you'll find social lounges, space to work between matches, and a clubhouse that's as much for spectators as it is for players.</p>
-        <p>Kids, families, mates, school groups, work colleagues on an away-day — everyone's genuinely welcome here. No membership, no minimum standard, no dress code to worry about. Pick up a racket for the first time or bring your league squad — our courts are built to international standards, and our welcome doesn't change depending on how well you play.</p>
-        <a class="btn btn-ghost-light btn-sm" href="coaching.html">Explore coaching &amp; community</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================= LOCATION ============================= -->
-  <section class="on-dark" id="venues">
+  <!-- ============================= WELCOME TILES ============================= -->
+  <section id="welcome" class="tiles-section">
     <div class="container">
-      <p class="kicker eyebrow-space">Where to play</p>
-      <h2>Central Park, Harold Hill</h2>
-      <p style="max-width:52ch">Our home ground. Four doubles courts, open every day, with a welcome that doesn't change whether you're here for a quick hit or a full afternoon with the family.</p>
-
-      <div class="statement" style="margin-top:2.4rem; align-items:center;">
-        <div class="location-photo" style="margin:0">
-          <img src="assets/img/photos/court-corridor.jpg" alt="Walkway between the covered courts at Central Park">
+      <div class="bento bento-welcome">
+        <div class="tile tile-text">
+          <span class="pill">Welcome</span>
+          <h2>Welcome to Padel 4 Everyone, where the whole group gets to play.</h2>
+          <p>No membership, no minimum standard, no dress code to worry about. Pick up a racket for the first time, bring the kids, or turn up with your league squad. The welcome is the same either way.</p>
+          <a class="btn btn-ghost-light btn-sm" href="coaching.html">Coaching &amp; community</a>
         </div>
-        <div>
-          <ul class="location-meta">
-            <li><strong>Address</strong> Central Park Leisure Centre, Gooshays Drive, Harold Hill, Romford, RM3 9LB</li>
-            <li><strong>Courts</strong> 4 doubles courts — courts 1, 2 &amp; 3 covered, court 4 open-air</li>
-            <li><strong>Hours</strong> 8:00am – 10:00pm, every day, Monday to Sunday</li>
-            <li><strong>Booking</strong> Online via the Playtomic app</li>
-          </ul>
-          <a class="btn btn-gold btn-sm" href="https://playtomic.com/clubs/padel4everyone-harold-hill-central-park" target="_blank" rel="noopener">Book at Central Park</a>
-        </div>
+        <figure class="tile tile-photo">
+          <img src="assets/img/photos/pro-laugh.jpg" alt="Two friends laughing together at the net on a covered court" loading="lazy">
+          <figcaption><span class="pill">Friends &amp; colleagues</span></figcaption>
+        </figure>
+        <figure class="tile tile-photo tile-tall">
+          <img src="assets/img/photos/pro-forehand.jpg" alt="A player stepping into a forehand on the blue court" loading="lazy">
+          <figcaption><span class="pill">Every level</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- ============================= PROCESS ============================= -->
-  <section>
+  <!-- ============================= FACTS PANEL ============================= -->
+  <section class="tiles-section tiles-after">
     <div class="container">
-      <p class="kicker eyebrow-space">Getting on court</p>
-      <h2>Three steps, no faff</h2>
-      <div class="process">
-        <div class="step">
-          <span class="num">01</span>
-          <h3>Locate</h3>
-          <p>Head to Central Park, Harold Hill — our one and only home ground.</p>
-        </div>
-        <div class="step">
-          <span class="num">02</span>
-          <h3>Book</h3>
-          <p>Reserve your day and time slot straight from the Playtomic app — no membership required.</p>
-        </div>
-        <div class="step">
-          <span class="num">03</span>
-          <h3>Play</h3>
-          <p>Turn up, warm up, and enjoy your game on our top-of-the-range facilities.</p>
-        </div>
+      <div class="facts-panel">
+        <div class="fact fact-l"><strong>4</strong><span>doubles courts</span></div>
+        <div class="fact fact-l"><strong>3</strong><span>of them under cover</span></div>
+        <div class="fact fact-l"><strong class="fact-sm">8am–10pm</strong><span>open every day</span></div>
+        <figure class="facts-photo">
+          <img src="assets/img/photos/pro-selfie.jpg" alt="Four friends crowding in for a selfie on court, laughing" loading="lazy">
+        </figure>
+        <div class="fact fact-r"><strong class="fact-sm">Free</strong><span>on-site parking</span></div>
+        <div class="fact fact-r"><strong class="fact-sm">Hire</strong><span>rackets &amp; balls on site</span></div>
+        <div class="fact fact-r"><strong class="fact-sm">Bar</strong><span>&amp; social lounge</span></div>
       </div>
+      <p class="amenities amenities-light">Café, snack bar &amp; vending<span class="sep">·</span>Toilets, changing rooms, showers &amp; lockers (in the on-site gym, not at the courts)<span class="sep">·</span>Disabled access throughout<span class="sep">·</span>Wi-Fi across the club<span class="sep">·</span>Pro shop &amp; equipment for sale</p>
     </div>
   </section>
 
   <!-- ============================= COVERED COURTS ============================= -->
   <section class="on-dark">
     <div class="container">
-      <p class="kicker eyebrow-space">Rain or shine</p>
-      <h2>Courts 1, 2 &amp; 3 are under cover.</h2>
-      <p style="max-width:56ch">A high arched roof, bright lighting and glass-and-mesh walls mean a wet or windy day doesn't have to cancel the game. Court 4 is open-air, for anyone who'd rather play under the sky.</p>
-      <div class="photo-pair">
-        <div class="location-photo">
+      <div class="bento bento-rain">
+        <div class="tile tile-text tile-dark">
+          <span class="pill">Rain or shine</span>
+          <h2>Courts 1, 2 &amp; 3 are under cover.</h2>
+          <p>A high arched roof, bright lighting and glass-and-mesh walls mean a wet or windy day doesn't have to cancel the game. Court 4 is open-air, for anyone who'd rather play under the sky.</p>
+        </div>
+        <figure class="tile tile-photo">
           <img src="assets/img/photos/covered-courts-roof.jpg" alt="Looking down the covered courts under the arched roof, with players on the far court" loading="lazy">
-        </div>
-        <div class="location-photo">
-          <img src="assets/img/photos/covered-courts-net.jpg" alt="The net on a covered court, looking along the line of courts" loading="lazy">
-        </div>
+          <figcaption><span class="pill">Covered courts</span></figcaption>
+        </figure>
+        <figure class="tile tile-photo">
+          <img src="assets/img/photos/pro-duo-net.jpg" alt="Two players smiling at the net, with the Padel 4 Everyone logo on the post behind them" loading="lazy">
+          <figcaption><span class="pill">Play together</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- ============================= FACILITIES ============================= -->
-  <section class="on-panel">
+<!-- ============================= THE BAR ============================= -->
+  <section class="on-deep bar-section" id="the-bar">
     <div class="container">
-      <p class="kicker eyebrow-space">On site</p>
-      <h2>Built for a full afternoon, not just a match.</h2>
-      <p class="amenities">Racket &amp; ball hire<span class="sep">·</span>Toilets, changing rooms, showers &amp; lockers (in the on-site gym, not at the courts)<span class="sep">·</span>Free on-site parking<span class="sep">·</span>Café, snack bar &amp; vending<span class="sep">·</span>Social lounge, bar &amp; viewing areas<span class="sep">·</span>Disabled access throughout<span class="sep">·</span>Wi-Fi across the club<span class="sep">·</span>Pro shop &amp; equipment for sale</p>
-      <div class="page-photo" style="margin-top:2.4rem;margin-bottom:0">
-        <img src="assets/img/photos/lounge-wide.jpg" alt="The covered lounge at Central Park, with sofas, seating and a view over the courts">
+      <figure class="bar-banner">
+        <img src="assets/img/photos/pro-lounge.jpg" alt="Friends laughing at a high table in the lounge, with other guests chatting around the bar behind them" loading="lazy">
+        <figcaption><span class="pill">Friends, drinks and good company</span></figcaption>
+      </figure>
+      <div class="bar-grid">
+        <div class="bar-copy">
+          <p class="kicker eyebrow-space">The bar</p>
+          <h2>Stay for a drink after the game.</h2>
+          <p>Come off court and head under the canopy. Our hand-built wooden bar sits right in the lounge, with string lights overhead, plenty of sofas and tables, and the courts close by. It's a relaxed place to catch your breath, celebrate a win, or just catch up with friends and family.</p>
+          <ul class="bar-points">
+            <li><strong>Under cover</strong><span>A large canopy keeps the lounge and bar sheltered, whatever the weather.</span></li>
+            <li><strong>Room to settle</strong><span>Comfortable sofas, armchairs and big wooden tables for groups of any size.</span></li>
+            <li><strong>Lit for the evening</strong><span>String lights and a warm glow make it a lovely spot once the sun goes down.</span></li>
+            <li><strong>All welcome</strong><span>Players, parents, friends and colleagues. You don't need to be playing to join us.</span></li>
+          </ul>
+          <div class="bar-actions">
+            <a class="btn btn-gold btn-sm" href="contact.html">Planning a social or event?</a>
+            <a class="btn btn-ghost-dark btn-sm" href="venues.html#around-the-club">See more of the club</a>
+          </div>
+        </div>
+        <div class="bar-collage">
+          <figure class="b-main">
+            <img src="assets/img/photos/lounge-bar.jpg" alt="The wooden bar in the lounge, with taps, spirit optics, a neon sign and red flowers behind the counter" loading="lazy">
+          </figure>
+          <div class="b-side">
+            <figure>
+              <img src="assets/img/photos/lounge-evening.jpg" alt="The lounge at dusk under the canopy, with string lights, sofas and the bar glowing in the background" loading="lazy">
+            </figure>
+            <figure>
+              <img src="assets/img/photos/bar-closeup.jpg" alt="Close-up of the bar counter, with taps, spirit optics and drinks on a shelf" loading="lazy">
+            </figure>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================= COACHING/COMMUNITY TEASER ============================= -->
+  <!-- ============================= WHERE & HOW ============================= -->
+  <section class="tiles-section" id="venues">
+    <div class="container">
+      <div class="bento bento-where">
+        <figure class="tile tile-photo tile-wide">
+          <img src="assets/img/photos/pro-point.jpg" alt="A player pointing out the next court to a friend, both smiling" loading="lazy">
+          <figcaption><span class="pill">Central Park, Harold Hill</span></figcaption>
+        </figure>
+        <div class="tile tile-text">
+          <span class="pill">Find us</span>
+          <h2>Central Park Leisure Centre</h2>
+          <ul class="location-meta">
+            <li><strong>Address</strong> Gooshays Drive, Harold Hill, Romford, RM3 9LB</li>
+            <li><strong>Hours</strong> 8:00am – 10:00pm, every day</li>
+            <li><strong>Booking</strong> Online via the Playtomic app</li>
+          </ul>
+          <div class="tile-actions">
+            <a class="btn btn-gold btn-sm" href="https://playtomic.com/clubs/padel4everyone-harold-hill-central-park" target="_blank" rel="noopener">Book a court</a>
+            <a class="btn btn-ghost-light btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Central+Park+Leisure+Centre+Gooshays+Drive+Romford+RM3+9LB" target="_blank" rel="noopener">Get directions</a>
+          </div>
+        </div>
+        <div class="tile tile-step"><span class="num">01</span><h3>Locate</h3><p>Head to Central Park, Harold Hill.</p></div>
+        <div class="tile tile-step"><span class="num">02</span><h3>Book</h3><p>Pick your slot in the Playtomic app. No membership needed.</p></div>
+        <div class="tile tile-step"><span class="num">03</span><h3>Play</h3><p>Turn up, warm up and enjoy your game.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= BEYOND THE BOOKING ============================= -->
   <section class="on-dark">
     <div class="container">
       <p class="kicker eyebrow-space">Beyond the booking</p>
-      <h2>Coaching, leagues and a reason to come back</h2>
-      <dl class="offer-list">
-        <div class="offer-row">
-          <dt>Coaching</dt>
-          <dd>Private &amp; group sessions for every age and ability, from a first taster session to fine-tuning a competitive game.</dd>
+      <h2>Coaching, socials and a reason to come back</h2>
+      <div class="bento bento-more">
+        <a class="tile tile-photo tile-link" href="coaching.html">
+          <img src="assets/img/photos/coach-serve.jpg" alt="A coach serving on court" loading="lazy">
+          <span class="tile-cap"><span class="pill">Coaching</span><span class="tile-cap-text">Private &amp; group sessions for every age and ability, with Rio and Carl.</span></span>
+        </a>
+        <a class="tile tile-photo tile-link" href="coaching.html#schools">
+          <img src="assets/img/photos/coaching-group.jpg" alt="A group of young players on court with their coach" loading="lazy">
+          <span class="tile-cap"><span class="pill">Schools &amp; groups</span><span class="tile-cap-text">School trips, PE sessions, youth groups and birthday parties.</span></span>
+        </a>
+        <a class="tile tile-photo tile-link" href="contact.html">
+          <img src="assets/img/photos/pro-lounge.jpg" alt="Friends laughing in the lounge with the bar behind them" loading="lazy">
+          <span class="tile-cap"><span class="pill">Socials &amp; events</span><span class="tile-cap-text">Beginner-friendly socials and tournaments. Come solo, leave with a doubles partner.</span></span>
+        </a>
+        <div class="tile tile-text tile-gold">
+          <span class="pill pill-dark">Leagues &amp; updates</span>
+          <p>Regular leagues for players who want a scoreboard attached. Follow <a href="https://www.instagram.com/padel4everyone_/" target="_blank" rel="noopener">@padel4everyone</a> on Instagram for what's coming up.</p>
         </div>
-        <div class="offer-row">
-          <dt>Leagues</dt>
-          <dd>Regular leagues for players who want their padel with a scoreboard attached.</dd>
-        </div>
-        <div class="offer-row">
-          <dt>Socials</dt>
-          <dd>Beginner-friendly socials and tournaments — come solo and leave with a doubles partner. Get in touch or follow <a href="https://www.instagram.com/padel4everyone_/" target="_blank" rel="noopener" style="color:var(--gold-300)">@padel4everyone</a> on Instagram for what's coming up.</dd>
-        </div>
-        <div class="offer-row">
-          <dt>Schools &amp; groups</dt>
-          <dd>School trips, PE sessions, youth groups and birthday parties — a coach-led taster is an easy way for kids to try something new.</dd>
-        </div>
-      </dl>
+      </div>
       <p style="margin-top:2rem"><a class="btn btn-ghost-dark btn-sm" href="coaching.html">See coaching &amp; community</a></p>
     </div>
   </section>
