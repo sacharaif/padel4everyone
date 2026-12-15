@@ -121,3 +121,23 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 });
+
+
+// Footer wordmark: scale the big club name so it always spans the page width
+// exactly once, whichever font the browser ends up using.
+(function () {
+  function fit() {
+    var box = document.querySelector('.footer-wordmark');
+    if (!box) return;
+    var text = box.querySelector('.wm');
+    if (!text) return;
+    box.style.fontSize = '100px';
+    var avail = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
+    var w = text.getBoundingClientRect().width;
+    if (w > 0) box.style.fontSize = Math.min(192, 100 * avail / w) + 'px';
+  }
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  document.addEventListener('DOMContentLoaded', fit);
+})();
