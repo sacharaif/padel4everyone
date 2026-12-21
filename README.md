@@ -9,7 +9,7 @@ install, drop it straight into hosting.
 ```
 index.html      Home
 venues.html     Central Park — address, hours, courts, socials/events
-coaching.html   Coaching & community + Rio and Carl's direct numbers
+coaching.html   Coaching & community + coach's direct number
 news.html       News (Playtomic partnership, launch)
 faqs.html       Full FAQ, same categories as the old site
 contact.html    Contact form + Samantha's number, email, Instagram, hours
