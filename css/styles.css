@@ -756,30 +756,6 @@ section{ padding:clamp(3.2rem,7vw,6.5rem) 0; position:relative; }
 }
 .vhero .lede{ font-size:clamp(1.05rem,1.5vw,1.2rem); color:var(--ivory); max-width:52ch; margin-bottom:0; }
 .vhero .hero-actions{ margin-top:1.5rem; }
-.vhero-controls{ display:flex; gap:.6rem; flex-shrink:0; }
-.vctl{
-  display:inline-flex; align-items:center; gap:.5em;
-  font:600 .85rem/1 var(--font-body); color:var(--ivory);
-  background:rgba(6,20,12,.62); border:1px solid rgba(246,241,228,.5);
-  border-radius:999px; padding:.7em 1.05em; cursor:pointer;
-  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-}
-.vctl:hover{ border-color:var(--gold-300); color:var(--gold-300); }
-.vctl:focus-visible{ outline:3px solid var(--gold-300); outline-offset:3px; }
-.vctl svg{ fill:currentColor; }
-#video-toggle .ico-play{ display:none; }
-#video-toggle[aria-pressed="true"] .ico-pause{ display:none; }
-#video-toggle[aria-pressed="true"] .ico-play{ display:block; }
-#video-sound .ico-waves{ display:none; }
-#video-sound[aria-pressed="true"] .ico-waves{ display:block; }
-@media (max-width:700px){
-  /* phones: show the whole 16:9 film (its own captions stay readable), copy underneath */
-  .vhero{ display:block; min-height:0; padding-top:80px; }
-  .vhero-video{ position:static; height:auto; aspect-ratio:16/9; }
-  .vhero-shade{ display:none; }
-  .vhero-inner{ flex-direction:column; align-items:flex-start; gap:1.4rem; padding-top:1.6rem; padding-bottom:2.2rem; }
-  .vhero h1{ font-size:clamp(2.1rem,9vw,2.7rem); }
-}
 
 /* ==========================================================================
    Tiles (bento layouts on the homepage)
@@ -1184,3 +1160,58 @@ button.btn{ font-family:var(--font-body); }
 .join-facts strong{ display:block; font:800 clamp(1.6rem,2.6vw,2.1rem)/1 var(--font-display); text-transform:uppercase; color:var(--gold-300); margin-bottom:.2rem; }
 .join-facts span{ font-size:.9rem; color:var(--ivory-dim); }
 @media (min-width:1000px){ .join-facts{ grid-template-columns:repeat(3,1fr); } }
+
+/* ---------- phones ---------- */
+/* never let the page slide sideways */
+html, body{ overflow-x:clip; overscroll-behavior-x:none; }
+/* no iPhone play button over the hero film */
+.vhero-video::-webkit-media-controls-start-playback-button{ display:none !important; -webkit-appearance:none; }
+
+@media (max-width:700px){
+  /* first screen: whole 16:9 film, copy centred in the space below, ticker at the foot */
+  .vhero{
+    flex-direction:column; align-items:stretch; padding-top:80px;
+    min-height:calc(100vh - 54px);
+    min-height:calc(100svh - 54px);
+  }
+  .vhero-video{ position:static; flex-shrink:0; height:auto; aspect-ratio:16/9; }
+  .vhero-shade{ display:none; }
+  .vhero-inner{
+    flex:1; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; gap:0; padding-top:1.6rem; padding-bottom:1.8rem;
+  }
+  .vhero .lede{ margin-inline:auto; }
+  .vhero .hero-actions{ justify-content:center; }
+  .bp-covered-feats{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+/* phones held sideways: film fills the screen, copy centred on top */
+@media (orientation:landscape) and (max-height:500px){
+  .vhero{
+    display:flex; flex-direction:column; justify-content:center; padding-top:80px;
+    min-height:100vh;
+    min-height:100svh;
+  }
+  .vhero-video{ position:absolute; height:100%; aspect-ratio:auto; }
+  .vhero-shade{ display:block; background:rgba(6,20,12,.62); }
+  .vhero-inner{
+    flex:0 0 auto; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; gap:0; padding-top:.8rem; padding-bottom:1rem;
+  }
+  .vhero h1{ font-size:clamp(2.4rem,13vh,3.6rem); }
+  .vhero .lede{ margin-inline:auto; }
+  .vhero .hero-actions{ justify-content:center; margin-top:.8rem; }
+}
+
+/* small phones: keep the club name clear of the menu button */
+@media (max-width:380px){
+  .brand{ gap:.45em; padding-left:.2em; }
+  .brand-word{ font-size:1.1rem; }
+  .brand-word .sub{ font-size:.5rem; letter-spacing:.09em; }
+  .nav-toggle{ flex-shrink:0; }
+}
+
+/* sideways phones: keep the whole menu reachable */
+@media (max-width:860px) and (max-height:500px){
+  .main-nav{ max-height:calc(100vh - 100px); max-height:calc(100svh - 100px); }
+}

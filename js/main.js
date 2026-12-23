@@ -21,8 +21,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Hero video: small file on phones, pause + sound controls, and no autoplay
-  // for visitors who've asked their device to reduce motion.
+  // Hero video: small file on phones, always silent and looping, and no
+  // autoplay for visitors who've asked their device to reduce motion.
   var video = document.getElementById('hero-video');
   if (video) {
     var narrow = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
@@ -30,36 +30,19 @@ document.addEventListener('DOMContentLoaded', function () {
       var src = video.querySelector('source');
       if (src) { src.src = 'assets/video/banner-mobile.mp4'; video.load(); }
     }
-    var playBtn = document.getElementById('video-toggle');
-    var soundBtn = document.getElementById('video-sound');
-    var setPlayUi = function () {
-      var paused = video.paused;
-      playBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      playBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
-      playBtn.querySelector('.vctl-text').textContent = paused ? 'Play' : 'Pause';
-    };
-    var setSoundUi = function () {
-      var on = !video.muted;
-      soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      soundBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
-      soundBtn.querySelector('.vctl-text').textContent = on ? 'Sound on' : 'Sound off';
-    };
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       video.removeAttribute('autoplay');
       video.pause();
+    } else {
+      // Some phones (e.g. iPhone in Low Power Mode) block autoplay, so start
+      // the film on the visitor's first tap instead.
+      var start = function () {
+        var playing = video.play();
+        if (playing) { playing.catch(function () {}); }
+      };
+      document.addEventListener('touchend', start, { once: true, passive: true });
+      document.addEventListener('click', start, { once: true });
     }
-    playBtn.addEventListener('click', function () {
-      if (video.paused) { video.play(); } else { video.pause(); }
-    });
-    soundBtn.addEventListener('click', function () {
-      video.muted = !video.muted;
-      if (!video.muted && video.paused) { video.play(); }
-      setSoundUi();
-    });
-    video.addEventListener('play', setPlayUi);
-    video.addEventListener('pause', setPlayUi);
-    setPlayUi();
-    setSoundUi();
   }
 
   // Contact form: no backend needed. Both buttons take whatever the visitor
